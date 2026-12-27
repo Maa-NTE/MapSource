@@ -3,14 +3,26 @@
 Static Leaflet map assets for [MaaNTE-Map](https://github.com/Maa-NTE/MaaNTE-Map).
 
 The `tiles/{z}/{x}/{y}.jpg` pyramid contains the expanded map in 512px JPEG
-tiles, zoom levels `-6` through `0`, compressed at quality 88. The map
-application references the raw GitHub URL directly, so only small web tiles
-are stored in this repository. Source/composite images remain local and are
-not committed here.
+tiles, zoom levels `-6` through `0`, compressed at quality 88. MaaNTE-Map
+serves this repository's tiles locally and bundles both layers into its
+GitHub Pages build. Keep source captures and composites outside Git.
 
 ## Layout
 
-- `tiles/`: compressed Leaflet tiles consumed by the web map.
+- `tiles/`: standard map, published as `mapsource-tiles/`.
+- `ortho/{z}/{x}/{y}.webp`: 4,723 orthophoto tiles, levels `-6` to `0` (512 px).
+- `ortho/1/{x}/{y}.avif`: 13,755 detail tiles (780 px per 512 CSS pixels).
+
+## Orthophoto
+
+The 101,632 × 81,172 capture starts at game coordinates `(-458200, -406390)`
+in centimeters, with X increasing east and Y south at 10 cm per pixel.
+The pyramid uses the standard map's Leaflet grid. Negative X and Y indices
+cover the west and north extensions; areas outside the capture are transparent.
+The eight levels total about 611 MB. To regenerate them, use
+`scripts/generate-orthophoto.py` in the sibling MaaNTE-Map checkout with
+the original local PNG tiles and preview. Publish `ortho/` here before
+triggering the MaaNTE-Map Pages workflow.
 
 ## Native source
 
